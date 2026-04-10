@@ -1,0 +1,41 @@
+# Python Caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+.env
+
+# Node.js
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# OS/IDE Files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Large Datasets / Ignored due to GitHub 100MB limit
+ori_pqaa.json
+ori_pqau.json
+
+# Auto-created backend assets (can be rebuilt)
+backend/medquad.db
+backend/medquad.faiss
+backend/id_mapping.json
+
+# Fine-tuned Model / Large Weights
+backend/medquad_flan_t5_finetuned/
+*.safetensors
+*.bin
+*.pt
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
