@@ -1,5 +1,7 @@
 # 🏥 MedQuAD Enhanced — Medical AI Q&A System
 
+The API defaults to `google/flan-t5-small`. The larger fine-tuning notebook is optional. The example PMID below illustrates the response format and has not been verified. Use this prototype only for retrieval experiments.
+
 An advanced Medical Question Answering system built on top of the [MedQuAD dataset](https://github.com/abachaa/MedQuAD) from 12 NIH sources, enhanced with semantic search, generative AI, PubMed citations, safety detection, and a modern React frontend.
 
 ---
@@ -69,7 +71,7 @@ To comply with GitHub's 100MB file size limits, the following large files are ig
 ### Step 1 — Clone / Navigate to project
 
 ```powershell
-cd "C:\Users\ayush\Downloads\MedQuAD-master"
+cd MedQuAD-Enhanced-Medical-AI-Q-A-System
 ```
 
 ---
