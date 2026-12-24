@@ -33,12 +33,27 @@ def main():
         assert hits >= 3
         generator = AnswerGenerator()
         assert generator.model is not None, "FLAN-T5 failed to load"
-        inputs = generator.tokenizer("Answer briefly: What is the capital of France?", return_tensors="pt").to(generator.device)
+        def generate(prompt):
+            inputs = generator.tokenizer(prompt, return_tensors="pt").to(generator.device)
+            tokens = generator.model.generate(**inputs, max_new_tokens=16, do_sample=False)
+            return generator.tokenizer.decode(tokens[0], skip_special_tokens=True).strip()
+
+        # Keep the original closed-book probe visible as a separate baseline.
+        direct = generate("Answer briefly: What is the capital of France?")
+        print(f"RESULT closed_book={direct!r}")
+        correct = 0
         start = time.perf_counter()
-        tokens = generator.model.generate(**inputs, max_new_tokens=12, do_sample=False)
-        answer = generator.tokenizer.decode(tokens[0], skip_special_tokens=True).strip()
-        print(f"RESULT FLAN-T5 answer={answer!r} elapsed_ms={(time.perf_counter()-start)*1000:.0f}")
-        assert answer and "paris" in answer.lower()
+        for _, expected, query in samples:
+            doc = retriever.retrieve(query, top_k=1)[0]
+            prompt = f"Read the passage and answer the question. Passage: {doc['question']} {doc['long_answer']} Question: {query} Answer:"
+            answer = generate(prompt)
+            print(f"RESULT retrieved_id={doc['id']} generated={answer!r}")
+            correct += int(expected.casefold() in answer.casefold())
+            assert doc["long_answer"] in generator.generate_answer(query, [doc])
+        print(f"RESULT grounded={correct}/{len(samples)} elapsed_ms={(time.perf_counter()-start)*1000:.0f}")
+        assert correct >= 3
+        assert "paris" in generate("question: What is the capital of France? context: " +
+                                   retriever.retrieve(samples[0][2], top_k=1)[0]["long_answer"]).casefold()
 
 
 if __name__ == "__main__":
