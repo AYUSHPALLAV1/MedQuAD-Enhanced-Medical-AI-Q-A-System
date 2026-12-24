@@ -287,3 +287,9 @@ The system automatically detects potential medical emergencies and appends an ur
 ## ⚠️ Disclaimer
 
 This system is for **educational and research purposes only**. It is **not a substitute** for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider.
+
+## Live CPU inference check
+
+Run `python check_public_models.py` from the project root after installing backend/requirements.txt. The initial run downloads public MiniLM and FLAN-T5 weights. It builds a temporary FAISS index from four nonmedical examples without touching the application database.
+
+In the [first grounded run](https://github.com/AYUSHPALLAV1/MedQuAD-Enhanced-Medical-AI-Q-A-System/actions/runs/51651687118), MiniLM ranked the intended passage first for 4/4 questions. The standalone FLAN-T5 probe missed the French capital. With retrieved passages the model returned Paris, Mars, green and 3. The strict text check counted 3/4 because the reference was "Three". This tiny fixture checks integration and exposes a scoring limitation. It does not measure clinical correctness.
