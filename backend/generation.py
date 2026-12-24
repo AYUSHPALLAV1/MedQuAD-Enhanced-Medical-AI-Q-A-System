@@ -78,10 +78,11 @@ class AnswerGenerator:
 
         # Generate a brief intro using the small model
         intro = ""
-        if self.model and self.tokenizer:
+        if self.model is not None and self.tokenizer is not None:
             try:
                 prompt = (
-                    f"Write a one-sentence introduction to answer this medical question: {query}"
+                    "Summarize the passage in one sentence using only the supplied evidence. "
+                    f"Question: {query[:300]} Passage: {best_answer[:1000]}"
                 )
                 inputs = self.tokenizer(prompt, return_tensors="pt").to(self.device)
                 outputs = self.model.generate(
@@ -90,9 +91,12 @@ class AnswerGenerator:
                     do_sample=False,
                 )
                 intro = self.tokenizer.decode(outputs[0], skip_special_tokens=True).strip()
+                if intro.casefold().strip(" .") == best_answer.casefold().strip(" ."):
+                    intro = ""
                 if intro and not intro.endswith("."):
                     intro += "."
-                intro += "\n\n"
+                if intro:
+                    intro += "\n\n"
             except Exception as e:
                 logging.error(f"Intro generation error: {e}")
                 intro = ""
